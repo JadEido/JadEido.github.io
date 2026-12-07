@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jad Eido Portfolio</title>
+<meta name="claude:search" content="A personal engineering portfolio website for a computer and communications engineering student with a cybersecurity focus. Visitors browse the final year project, internships, projects, highlights and a reflection on growth through a top menu. It uses a two-column blog layout with a fixed profile sidebar on the left and an uppercase post list on the right, similar to the Hugo Anatole theme.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+/* VOICE  personal homepage for employers and graduate programmes, calm and professional
+   IDEA   the Anatole Hugo theme (alexbilz.com): fixed profile column, uppercase post list
+   PICTURE profile column with portrait, name and links; generated line-art covers per project
+   COLOUR white ground, graphite ink, grey chips; green and amber status dots
+   TYPE   Work Sans throughout, uppercase tracked headings as in the reference theme
+   LAYOUT 40/60 split on laptops; sidebar becomes a header block under 900px */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1c1e20);--ink:light-dark(#4a4a4a,#cfd2d4);--head:light-dark(#222,#f2f2f2);--mute:light-dark(#8c8c8c,#8f9599);--line:light-dark(#e8e8e8,#33373a);--chip:light-dark(#efefef,#2b2f32);--ok:#2f9e5e;--on:#d1921b;--todo:light-dark(#b45309,#f4b260)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Work Sans","Helvetica Neue",Helvetica,Arial,sans-serif;overflow-x:clip}
+a{color:var(--head);text-decoration:none}
+a:hover{text-decoration:underline}
+img{max-width:100%}
+:focus-visible{outline:2px solid var(--head);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.wrap{display:grid;grid-template-columns:40% 60%;min-height:100vh}
+.side{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 32px;text-align:center;border-right:1px solid var(--line)}
+.avatar{width:136px;height:136px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#3a4046,#15181b);color:#fff;font-size:44px;font-weight:300;letter-spacing:.06em;overflow:hidden;box-shadow:0 0 0 6px var(--chip)}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.side h1{margin:26px 0 6px;font-size:28px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--head);line-height:1.2}
+.tag{margin:0 auto;max-width:300px;font-size:15px;color:var(--ink)}
+.social{display:flex;gap:18px;justify-content:center;margin-top:18px;font-size:22px}
+.social a{color:var(--head);display:inline-grid;place-items:center;width:44px;height:44px}
+.mail{margin-top:6px;font-size:13px;color:var(--mute);line-height:1.8}.mail a{color:var(--mute)}.mail a:hover{color:var(--head)}
+.sfoot{position:absolute;bottom:22px;left:0;right:0;font-size:13px;color:var(--mute)}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}.side{position:static;height:auto;padding:36px 16px 24px;border-right:0;border-bottom:1px solid var(--line)}.sfoot{display:none}.avatar{width:110px;height:110px;font-size:36px}}
+</style>
+<div class="wrap">
+<aside class="side">
+  <div class="avatar" id="avatar">JE</div>
+  <h1>I'm Jad Eido</h1>
+  <p class="tag">Computer &amp; Communications Engineering student at AUB, focused on cybersecurity, detection engineering and incident response.</p>
+  <div class="social" id="social"></div>
+  <div class="mail" id="contact"></div>
+  <div class="sfoot">© Jad Eido 2026</div>
+</aside>
+
+<style>
+.main{padding:0 clamp(16px,5vw,72px) 60px}
+nav.top{display:flex;flex-wrap:wrap;gap:4px 22px;justify-content:flex-end;padding:22px 0 16px;border-bottom:1px solid var(--line);margin-bottom:28px}
+nav.top a{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);padding:6px 0;border-bottom:2px solid transparent}
+nav.top a:hover{text-decoration:none;color:var(--head)}
+nav.top a.on{color:var(--head);border-bottom-color:var(--head)}
+@media(max-width:900px){nav.top{justify-content:center}}
+.lead{font-size:17px;color:var(--ink);margin:0 0 30px;padding-bottom:26px;border-bottom:1px solid var(--line)}
+.lead strong{color:var(--head)}
+.post{padding:4px 0 24px;margin-bottom:24px;border-bottom:1px solid var(--line)}
+.post h2{margin:0 0 10px;font-size:19px;line-height:1.35;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--head)}
+.post p{margin:0 0 14px;font-size:15px}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:13px;color:var(--mute)}
+.meta i{margin-right:6px}
+.chip{background:var(--chip);color:var(--head);padding:2px 9px;border-radius:3px;font-size:12.5px}
+.hash{color:var(--mute)}
+.pt{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin:0 0 6px}
+.pagehead h2{margin:0 0 8px;font-size:clamp(26px,3.4vw,34px);line-height:1.1;letter-spacing:.06em;text-transform:uppercase;color:var(--head);font-weight:700}
+.pagehead p{margin:0 0 30px;font-size:16px;max-width:68ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:34px 30px}
+.card .cover{display:block;aspect-ratio:16/9;border-radius:4px;overflow:hidden;background:var(--chip);margin-bottom:14px}
+.card .cover svg{width:100%;height:100%;display:block}
+.card h3{margin:0 0 6px;font-size:17px;line-height:1.35;text-transform:uppercase;letter-spacing:.04em;color:var(--head)}
+.status{font-size:13px;color:var(--mute);margin-bottom:8px}
+.status::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok);margin-right:7px;vertical-align:1px}
+.status.ongoing::before{background:var(--on)}
+.card p{margin:0 0 12px;font-size:15px}
+.more{font-size:13px;letter-spacing:.1em;text-transform:uppercase;font-weight:600}
+.group{margin:40px 0 18px;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);border-bottom:1px solid var(--line);padding-bottom:8px}
+.group:first-of-type{margin-top:0}
+</style>
+<main class="main">
+  <nav class="top" id="nav" aria-label="Main">
+    <a href="#home">Home</a><a href="#about">About</a><a href="#fyp">FYP</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#highlights">Highlights</a><a href="#reflection">Reflection</a>
+  </nav>
+  <div id="view"><p>Loading…</p></div>
+</main>
+</div>
+
+<style>
+.back{display:inline-block;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-bottom:18px}
+.dh h2{margin:0 0 14px;font-size:clamp(24px,3.2vw,32px);line-height:1.15;letter-spacing:.05em;text-transform:uppercase;color:var(--head)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:14px 24px;padding:16px 0;margin:6px 0 26px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.facts div{font-size:14.5px;color:var(--head)}
+.facts span{display:block;font-size:12.5px;color:var(--mute)}
+.sec{margin:0 0 26px;max-width:72ch}
+.sec h3{margin:0 0 8px;font-size:15px;letter-spacing:.1em;text-transform:uppercase;color:var(--head)}
+.sec p{margin:0 0 12px}
+.sec ul{margin:0 0 12px;padding-left:20px}
+.sec li{margin-bottom:6px}
+.ev{display:flex;flex-wrap:wrap;gap:10px}
+.ev a,.ev span{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:6px 14px;border:1px solid var(--line);border-radius:4px;font-size:14px;color:var(--head)}
+.ev a:hover{text-decoration:none;border-color:var(--head)}
+.ev span.todo{border-style:dashed;border-color:var(--todo);color:var(--todo)}
+.todobox{border:1.5px dashed var(--todo);border-radius:4px;padding:12px 16px;color:var(--todo);font-size:15px;margin:0 0 12px}
+.todobox b{display:block;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
+.twocol{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:8px 36px}
+.skills{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 12px}
+.hl{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.hl i{font-size:22px;color:var(--head);padding-top:4px;text-align:center}
+.hl h4{margin:0 0 2px;font-size:16px;text-transform:uppercase;letter-spacing:.05em;color:var(--head)}
+.hl .when{font-size:13px;color:var(--mute);margin-bottom:6px}
+.hl p{margin:0;font-size:15px}
+.foot{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between}
+</style>
+
+<script>
+{
+/* ---------- Edit these links before publishing (empty = hidden) ---------- */
+const CONFIG = {
+  photo: "",            // e.g. "photo.jpg" when hosted on GitHub Pages
+  linkedin: "https://www.linkedin.com/in/jad-eido-68768a286/",
+  github: "",           // e.g. "https://github.com/..."
+  email: "jadoeido@gmail.com",
+  aub: "jme51@mail.aub.edu",
+  phone: "+961 71760073"
+};
+
+/* ---------- Content ---------- */
+const EXP = [
+ {id:"x-murex", title:"Cyber Security Intern, Murex Services SAL", date:"Jun – Aug 2026", sort:"2026-08", cat:"Internship", tags:["SOC","Sentinel","Defender","KQL"],
+  summary:"Ten weeks in a security operations team: hardened URL filtering (132+ risky sites blocked), ran investigations in Microsoft Sentinel and Defender, and built two detection pipelines.",
+  facts:[["Role","Cyber Security Intern"],["Period","June – August 2026"],["Team","Security Operations"],["Tools","Sentinel, Defender, KQL, Python"]],
+  secs:[
+   ["Context","Murex builds MX.3, a trading and risk platform used by banks worldwide, so the company protects both its own infrastructure and very sensitive client data. I joined the security operations function, where daily work mixes alert triage, policy enforcement and improving the tooling the analysts rely on."],
+   ["What I did",["Reviewed and extended the URL-filtering policy, which led to <b>132+ suspicious or policy-violating websites</b> being blocked across the organisation.","Investigated alerts end to end in <b>Microsoft Sentinel</b> and <b>Microsoft Defender</b>, from the first signal to a documented verdict.","Wrote KQL queries and automation to cut down repetitive triage steps.","Designed and deployed <a href='#p-heimdallgate'>HeimdallGate</a>, a domain-risk classification and automated URL-blocking pipeline.","Built the <a href='#p-dlp-siem'>DLP-to-SIEM pipeline</a> that gives Sentinel visibility over MX.3 data exports.","Did technical research and data analysis for the team and helped coordinate tasks across analysts."]],
+   ["What I learned","Coursework taught me what an attack looks like on paper. In a SOC I learned that the hard part is deciding, at volume, which signals deserve a human. Every rule I wrote had a cost: a missed threat if it was too loose, an analyst buried in noise if it was too tight. Thinking in terms of false-positive rates, enrichment and hand-off to the firewall team changed how I write detections."],
+   ["Connections","My ISC2 CC and SC-900 preparation gave me the vocabulary (risk, access control, incident response lifecycle) that I saw applied every day. Database and data-structures skills from my degree made KQL natural to pick up: it is essentially relational filtering and aggregation over time-series logs."],
+   ["Other perspectives","The users whose sites I blocked had legitimate work to do, so every blocking decision had to be explainable and reversible. Firewall engineers needed tickets with enough evidence to act without re-investigating. Designing for those two audiences, not just for the alert, was the biggest shift in my thinking."]],
+  ev:[["Internship certificate or supervisor letter",""],["Sanitised KQL query sample",""],["Internship presentation slides",""]]},
+ {id:"x-khatib-alami", title:"IT Intern, Khatib & Alami", date:"Dec 2025 – Jan 2026", sort:"2026-01", cat:"Internship", tags:["Infrastructure","SecOps","Support"],
+  summary:"Winter internship at a large engineering consultancy covering security operations, on-premise and cloud server management, and day-to-day technical support.",
+  facts:[["Role","IT Intern"],["Period","December 2025 – January 2026"],["Area","IT Operations"],["Tools","Windows Server, Azure, AD"]],
+  secs:[
+   ["Context","Khatib & Alami is a multidisciplinary engineering consultancy with offices across the region, so its IT team supports many sites, users and servers at once. The priority is business continuity: engineers must be able to work, securely, every day."],
+   ["What I did",["Supported security operations tasks that keep services available and protected.","Assisted with infrastructure management for on-premise and cloud-hosted servers, including Windows Server environments.","Resolved technical support requests from staff, from access issues to workstation problems."]],
+   ["What I learned","This was my first time seeing infrastructure that real people depend on. A change that looks small in a lab, like a patch or a permission, can stop a project team from working. I learned to plan changes, communicate them, and always have a rollback."],
+   ["Connections","Networking and operating-systems courses gave me the theory. This internship showed me the operational side: maintenance windows, documentation and the people on the other end of a support ticket. That experience made my later SOC internship at Murex much easier to step into."]],
+  ev:[["Internship certificate",""],["Short write-up of a resolved incident (sanitised)",""]]},
+ {id:"x-teaching", title:"Teaching Assistant, American University of Beirut", date:"Fall 2024, Fall 2025, Spring 2026", sort:"2026-04", cat:"Teaching", tags:["C++","Python","Algorithms"],
+  summary:"TA for Data Structures and Algorithms (C++), Design and Analysis of Algorithms, and Introduction to Programming (Python), running 20-student labs on my own and supporting 70+ students.",
+  facts:[["Role","Teaching Assistant"],["Semesters","Three"],["Courses","DSA (C++), Algorithms, Intro to Python"],["Students","20-person labs; 70+ in Algorithms"]],
+  secs:[
+   ["What I did",["Ran the Data Structures and Algorithms (C++) lab with full responsibility for a 20-student section.","Assisted 70+ students in Design and Analysis of Algorithms with office hours, problem sessions and grading.","Ran the Introduction to Programming (Python) lab for a 20-student section."]],
+   ["What I learned","Explaining recursion or dynamic programming to someone seeing it for the first time forced me to understand it more deeply than any exam did. I learned to find out where a student's mental model breaks before giving the answer, and to explain the same idea in three different ways."],
+   ["Transfer","The same skill now shapes how I write incident reports and READMEs: start from what the reader already knows, then build up. Managing a lab on my own also taught me time management and calm under pressure, which carried directly into SOC work."]],
+  ev:[["TA appointment letter",""],["Sample lab handout I prepared",""]]},
+ {id:"x-research", title:"Research Assistant, American University of Beirut", date:"Sep 2024 – Jan 2025", sort:"2025-01", cat:"Research", tags:["Python","Scraping","Product research"],
+  summary:"Worked on a plant identification app: researched competitor features and built a web scraper for App Store reviews to pull out the features users care about.",
+  facts:[["Role","Research Assistant"],["Period","Sep 2024 – Jan 2025"],["Project","Plant identification app"],["Tools","Python, web scraping"]],
+  secs:[
+   ["What I did",["Researched competing plant identification apps and compared their feature sets.","Built a web scraper that collected App Store reviews at scale.","Analysed the reviews to find which features users praised, missed or complained about, and fed this into the app's design."]],
+   ["What I learned","This was my first taste of research: turning a vague question (what do users want?) into data I could collect and measure. It taught me that a good tool is only useful if the question behind it is clear."],
+   ["Transfer","The scraping and data-cleaning habits from this role came back in my internships, where I wrote scripts to collect, enrich and correlate security logs."]],
+  ev:[["Scraper repository or code sample",""],["Summary of findings",""]]}
+];
+
+const PROJ = [
+ {id:"p-heimdallgate", group:"Security", kind:"sec", status:"Finished", title:"HeimdallGate", sub:"Domain risk classification & automated URL blocking", date:"Summer 2026", sort:"2026-08", ctx:"Internship · Murex", tags:["Sentinel","KQL","VirusTotal","PAN-DB"],
+  summary:"A Microsoft Sentinel pipeline that flags anomalous upload traffic, checks each domain against PAN-DB and Cloudflare URL Scanner, enriches it with VirusTotal and opens a firewall-blocking ticket automatically.",
+  facts:[["Context","Cyber Security Internship, Murex"],["Role","Designer and developer"],["Stack","Sentinel, KQL, PAN-DB, Cloudflare URL Scanner, VirusTotal"],["Status","Deployed"]],
+  secs:[
+   ["Problem","Data leaving the network through uploads to unknown or newly registered domains is a classic exfiltration path, but most upload traffic is legitimate. Analysts needed a way to surface the risky few without manually checking every domain."],
+   ["What I built",["A <b>KQL detection</b> in Microsoft Sentinel that baselines upload behaviour and flags anomalous upload traffic to unusual destinations.","<b>Cross-validation</b> of each flagged domain against Palo Alto's PAN-DB categories and Cloudflare URL Scanner results.","<b>Enrichment</b> with VirusTotal reputation data so every alert carries its own evidence.","<b>Automated ticketing</b> to the firewall team, so confirmed high-risk domains move to blocking without manual hand-offs."]],
+   ["Challenges","Each source scores risk differently and they sometimes disagree. I had to decide how to combine verdicts so the pipeline was strict enough to catch real threats but did not flood the firewall team with false positives."],
+   ["What I learned","Detection is a product: it has users (analysts and firewall engineers), a cost of failure in both directions, and needs to explain itself. Writing the ticket for the person who acts on it became as important as the query."],
+   ["Connections","Applies the network-security concepts from my coursework (exfiltration, egress filtering, threat intelligence) and the security-operations domain from ISC2 CC and SC-900."]],
+  ev:[["Architecture diagram",""],["Sanitised KQL excerpt",""]]},
+ {id:"p-dlp-siem", group:"Security", kind:"sec", status:"Finished", title:"DLP-to-SIEM Exfiltration Visibility", sub:"Correlating MX.3 exports to users in Sentinel", date:"Summer 2026", sort:"2026-07", ctx:"Internship · Murex", tags:["DLP","Sentinel","Python","KQL"],
+  summary:"A script that ties MX.3 export events to the users who triggered them and forwards them to Sentinel, where KQL traces each export to possible exfiltration paths such as email.",
+  facts:[["Context","Cyber Security Internship, Murex"],["Role","Developer"],["Stack","Scripting, Microsoft Sentinel, KQL"],["Status","Delivered"]],
+  secs:[
+   ["Problem","Data exported from the MX.3 platform was logged at the application level, but the SIEM could not see who exported what, or where that data went next. That gap made data-loss investigations slow and incomplete."],
+   ["What I built",["A script that parses MX.3 export-event logs and correlates each event with a user identity.","Forwarding of the enriched events into Microsoft Sentinel as a new data source.","KQL queries that join exports with other telemetry, such as email activity, to trace an export to a possible exfiltration vector."]],
+   ["What I learned","Visibility comes before detection. A rule cannot catch something the SIEM cannot see, so sometimes the most valuable security work is plumbing: getting the right fields, with the right identities, into one place."],
+   ["Transfer","I reused the KQL patterns I had developed for HeimdallGate, adapting them from network data to application data. That was the first time I clearly saw a skill carry over between two different problems."]],
+  ev:[["Data-flow diagram",""],["Sanitised query sample",""]]},
+ {id:"p-ad-pentest", group:"Security", kind:"sec", status:"Finished", title:"Active Directory Black-Box Pentest", sub:"From zero knowledge to Domain Admin", date:"2026", sort:"2026-05", ctx:"Offensive security assessment", tags:["Kerberoasting","AS-REP","ACL abuse","Windows"],
+  summary:"An end-to-end black-box assessment of an Active Directory environment and standalone hosts, reaching Domain Admin through Kerberoasting, AS-REP roasting and ACL attack paths.",
+  facts:[["Type","Black-box penetration test"],["Scope","AD domain + standalone infrastructure"],["Techniques","Kerberoasting, AS-REP roasting, ACL paths, token impersonation"],["Outcome","Domain Admin and SYSTEM"]],
+  secs:[
+   ["Approach",["<b>Recon and enumeration</b> of the domain and exposed services with no prior credentials.","<b>Credential attacks</b>: AS-REP roasting accounts without pre-authentication and Kerberoasting service accounts, then cracking the recovered hashes offline.","<b>Privilege escalation</b> by following misconfigured ACL attack paths through the directory to Domain Admin.","<b>Host compromise</b> by exploiting misconfigured web applications and using token impersonation to reach SYSTEM on target machines.","<b>Reporting</b> each finding with its impact and remediation."]],
+   ["What I learned","Most of the path to Domain Admin came from misconfigurations rather than software bugs: weak service account passwords, accounts without pre-authentication and over-broad permissions. Security is often a matter of hygiene."],
+   ["Transfer","Knowing how these attacks work from the attacker's side made me a better defender. In Sentinel I now know which Kerberos events and directory changes reveal Kerberoasting or ACL abuse, and I think about detections in terms of attack paths."]],
+  ev:[["Sanitised pentest report",""],["Attack-path diagram",""]]},
+ {id:"p-dfir", group:"Security", kind:"sec", status:"Finished", title:"Windows Compromise Investigation (DFIR)", sub:"Persistence hunting and timeline analysis", date:"Fall 2026", sort:"2026-11", ctx:"Course · EECE 503O DFIR", tags:["DFIR","Autoruns","Timeline Explorer","Windows"],
+  summary:"Investigating a compromised Windows host in the BlueCape lab VM: hunting persistence with Sysinternals Autoruns and rebuilding the attack sequence as a timeline in Timeline Explorer.",
+  facts:[["Context","EECE 503O Digital Forensics & Incident Response"],["Environment","BlueCape Security lab VM"],["Tools","Sysinternals Autoruns, Timeline Explorer"],["Status","Finished"]],
+  secs:[
+   ["Problem","Given a Windows machine that has been compromised, answer the questions an incident responder must answer: how did the attacker get in, how did they stay, what did they touch, and when?"],
+   ["What I did",["<b>Persistence hunting</b> with Sysinternals Autoruns: reviewed autostart locations such as Run keys, services, scheduled tasks and WMI entries, and flagged unsigned or suspicious entries for verification.","<b>Timeline analysis</b> in Timeline Explorer: filtered, sorted and correlated parsed host artifacts to place attacker actions in order.","<b>Correlation</b> of persistence findings with timeline events to build one coherent attack narrative.","<b>Documentation</b> of each step with annotated screenshots that explain what is shown and why it matters, as the lab requires."]],
+   ["What I learned","Forensics is about proving a story with evidence. A single suspicious entry means little; it becomes a finding when the timeline shows when it appeared and what happened around it. Being disciplined about documenting every step is what makes a conclusion defensible."],
+   ["Connections","This closes the loop with my other work: the pentest showed me how attackers get in, Sentinel showed me how they are detected, and DFIR shows how to reconstruct what happened after the fact."]],
+  ev:[["Lab report (PDF)",""],["Annotated screenshots",""]]},
+ {id:"p-arp", group:"Security", kind:"sec", status:"Finished", title:"ARP Spoofing Detection & Mitigation", sub:"Comparative evaluation in a switched LAN", date:"Fall 2026", sort:"2026-12", ctx:"Course · EECE 655 Internet Security", tags:["Scapy","Snort","arpwatch","VirtualBox"],
+  summary:"Compared arpwatch, Snort's arpspoof preprocessor, a custom Scapy detector and static ARP entries across five attack variants and four benign events. Every tool detected 25/25 attacks with no false alarms.",
+  facts:[["Context","EECE 655 Internet Security, final project"],["Team","With Mostafa Fatayri"],["My role","Built the VirtualBox lab and ran all experiments"],["Result","25/25 detected, 0 false alarms"]],
+  secs:[
+   ["Problem","ARP has no authentication, so any host on a LAN can poison its neighbours' caches and sit in the middle of their traffic. Many defences exist; we wanted to measure how they actually compare under the same controlled conditions."],
+   ["What we did",["Built a switched LAN of virtual machines in VirtualBox with attacker, victim, gateway and monitor roles (my part).","Ran five attack variants (V1–V5), four benign network events, and static-ARP mitigation scenarios, five trials each.","Compared arpwatch, Snort 2's arpspoof preprocessor, a custom Scapy detector with an active probe, and static ARP entries."]],
+   ["Results",["All four detectors caught <b>25/25</b> attacks; the Scapy detector was fastest in four of the five variants.","<b>0/5 false alarms</b> per tool for each benign event.","Static ARP entries stopped the attack in <b>5/5</b> trials, compared with 5/5 attack success without them."]],
+   ["Challenges","On the last day, the monitor VM's disk header was wiped and could not be recovered. We rebuilt the demo using the remaining VMs plus an offline replay of the recorded packet captures, so the results were still shown live. One benign event (a legitimate MAC change) could not be automated reliably, so we dropped it and documented why rather than reporting unreliable numbers."],
+   ["What I learned","Designing a fair experiment (same conditions, repeated trials, benign controls) matters as much as the tools themselves. Splitting ownership clearly (I owned the lab and experiments, my partner owned the detector code and analysis) made a tight deadline manageable."]],
+  ev:[["Project repository","https://github.com/mostafafatayri/ECE-655-Final-Project"],["Final report",""],["Presentation slides",""]]},
+ {id:"p-exchange", group:"Software", kind:"sw", status:"Finished", title:"Cross-Platform Exchange Application", sub:"Web, desktop and mobile on one backend", date:"2025", sort:"2025-12", ctx:"Full-stack project", tags:["Flask","MySQL","React","JWT","MFA"],
+  summary:"An exchange platform with a Flask/MySQL backend, JWT and MFA authentication, real-time rate analytics, a peer-to-peer marketplace and admin controls, delivered as web (React), desktop and mobile clients.",
+  facts:[["Type","Full-stack, multi-platform"],["Backend","Flask, MySQL"],["Clients","React web, desktop, mobile"],["Security","JWT, multi-factor authentication"]],
+  secs:[
+   ["What I built",["A Flask REST API backed by MySQL serving every client from a single source of truth.","Authentication with <b>JWT</b> sessions and <b>multi-factor authentication</b>.","Real-time exchange-rate analytics and charts.","A <b>peer-to-peer marketplace</b> where users post and accept trade offers.","Administrative controls for user and transaction management.","Web (React), desktop and mobile clients sharing the same API."]],
+   ["What I learned","Designing one API for three different clients forced me to think about contracts and versioning early. Adding MFA showed me how security features affect user experience, and how to balance the two."],
+   ["Connections","Brings together databases, software engineering and the security principles from my cybersecurity concentration in a single product."]],
+  ev:[["Repository",""],["Demo video",""],["Screenshots",""]]},
+ {id:"p-socket-market", group:"Software", kind:"sw", status:"Finished", title:"Socket-Based Marketplace with GUI", sub:"OLX-style client-server app in Python", date:"2025", sort:"2025-05", ctx:"Networking course project", tags:["Python","Sockets","GUI"],
+  summary:"A marketplace similar to OLX built on a client-server architecture with raw Python sockets and a graphical interface.",
+  facts:[["Type","Client-server application"],["Language","Python"],["Networking","TCP sockets"],["Interface","Desktop GUI"]],
+  secs:[
+   ["What I built",["A multi-client server that handles listings, users and messages over TCP sockets.","A custom application-layer protocol for requests and responses.","A desktop GUI client for browsing, posting and contacting sellers."]],
+   ["What I learned","Writing my own protocol on top of sockets made the networking layers concrete: framing, concurrency and what happens when a client disconnects mid-message. This understanding later helped me read packet captures in security work."]],
+  ev:[["Repository",""],["Demo video",""]]},
+ {id:"p-library", group:"Software", kind:"sw", status:"Finished", title:"Library Management System", sub:"Object-oriented Java with a terminal UI", date:"2024", sort:"2024-05", ctx:"Programming project", tags:["Java","OOP"],
+  summary:"A complete library management system in Java with a terminal user interface for managing books, members and loans.",
+  facts:[["Type","Console application"],["Language","Java"],["Focus","Object-oriented design"],["Interface","Terminal UI"]],
+  secs:[
+   ["What I built",["Classes modelling books, members and loans with clear responsibilities.","Borrowing, returning, searching and record-keeping workflows.","A menu-driven terminal interface with input validation."]],
+   ["What I learned","This was one of my first larger programs. It taught me why structure matters: the cleaner the class design, the easier every new feature became."]],
+  ev:[["Repository",""]]},
+ {id:"p-parkinsons", group:"Data", kind:"data", status:"Finished", title:"Parkinson's Detection from Voice", sub:"Feature extraction and classification", date:"2025", sort:"2025-06", ctx:"Machine learning project", tags:["Python","Machine learning","Signal processing"],
+  summary:"Extracted features from voice recordings and trained a model to predict a Parkinson's diagnosis.",
+  facts:[["Type","Machine learning"],["Data","Voice samples"],["Method","Feature extraction + classification"],["Language","Python"]],
+  secs:[
+   ["What I did",["Pre-processed voice samples and extracted acoustic features from them.","Trained and evaluated a classifier to separate Parkinson's from healthy recordings.","Compared results to understand which features carried the most signal."]],
+   ["What I learned","How much the result depends on the features and on careful evaluation. With medical data, a model that looks accurate can still be misleading if the data is small or unbalanced, so validation has to be honest."]],
+  ev:[["Notebook or repository",""],["Short report",""]]}
+];
+
+const HL = [
+ {i:"fa-solid fa-medal", t:"1st Place, Lebanese Outdoors 2026", w:"Archery Varsity Team, AUB · Jan 2026 – present", p:"I represent AUB on the varsity archery team and placed first at the Lebanese Outdoors 2026 competition. Archery trains the same thing security work needs: a consistent process under pressure, and patience to repeat it."},
+ {i:"fa-solid fa-people-group", t:"Vice President, Archery Club", w:"AUB · June 2026 – present · Acting President, August – December 2026", p:"I have been vice president of the archery club since June 2026. When the president was unavailable for the fall semester, I stepped in as acting president from August to December, which meant running the club day to day and not only supporting it. In that role I coordinated with members, helped keep training sessions and club activities organised, and made decisions on the club's behalf. Leading while still competing on the varsity team taught me to balance my own commitments with responsibility for a group, to communicate clearly so people know what is expected, and to stay calm when plans change. These are the same habits I rely on in team projects and in security operations."},
+ {i:"fa-solid fa-graduation-cap", t:"Dean's Honor List, every semester", w:"AUB · Fall 2023-24 to Spring 2025-26", p:"BE in Computer and Communications Engineering (Cybersecurity concentration) with a 3.91/4.0 GPA, plus a completed Minor in Mathematics."},
+ {i:"fa-solid fa-shield-halved", t:"ISC2 Certified in Cybersecurity (CC)", w:"2025", p:"Security principles, risk management, access controls, network security, security operations, business continuity, disaster recovery and incident response."},
+ {i:"fa-brands fa-microsoft", t:"Microsoft Azure Fundamentals: AZ-900, AI-900, SC-900", w:"2026", p:"Cloud infrastructure and core services, AI and machine-learning workloads, and Security, Compliance and Identity on Azure. SC-900 fed directly into my Sentinel and Defender work."},
+ {i:"fa-solid fa-user-secret", t:"Offensive Cybersecurity Course, Semicolon Academy", w:"Jan 2023 – Apr 2024", p:"Hands-on sessions on offensive security principles, completed with a final exam. This is where my interest in security started, before university."},
+ {i:"fa-solid fa-chalkboard-user", t:"Teaching three programming courses", w:"AUB · 2024 – 2026", p:"Ran labs and supported 70+ students in Data Structures, Algorithms and Python. <a href='#x-teaching'>Read more</a>."},
+ {i:"fa-solid fa-hand-holding-heart", t:"Red Cross Youth Sector", w:"Beirut · Sep 2022 – May 2023", p:"Learned about Lebanese social issues and worked with a team to clean and redecorate an abandoned public garden."},
+ {i:"fa-solid fa-landmark", t:"Model European Union", w:"LAU, Beirut · Sep 2021 – Apr 2022", p:"Sessions on teamwork, leadership and how to gather reliable information from sources, a habit that still matters in threat research."}
+];
+
+/* ---------- Rendering ---------- */
+const $ = s => document.querySelector(s);
+const view = $("#view");
+const ALL = [...EXP, ...PROJ];
+const byId = Object.fromEntries(ALL.map(x => [x.id, x]));
+
+function thumb(kind, seed){
+  let s = 0; for (const c of seed) s = (s*31 + c.charCodeAt(0)) % 2147483647; s = s || 7;
+  const r = () => (s = s*16807 % 2147483647) / 2147483647;
+  let g = "";
+  if (kind === "sec"){
+    const pts = Array.from({length:14}, () => [30 + r()*340, 25 + r()*175]);
+    pts.forEach((p,i) => pts.slice(i+1).forEach(q => { if (Math.hypot(p[0]-q[0], p[1]-q[1]) < 105) g += `<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="#9aa3ab" stroke-width="1"/>`; }));
+    pts.forEach((p,i) => g += `<circle cx="${p[0]}" cy="${p[1]}" r="${i===0?7:4}" fill="${i===0?'#ff6b6b':'#e9edf0'}"/>`);
+  } else if (kind === "sw"){
+    for (let i = 0; i < 3; i++){ const x = 60 + i*42 + r()*20, y = 40 + i*26; g += `<rect x="${x}" y="${y}" width="200" height="110" rx="6" fill="#2a2f34" stroke="#9aa3ab"/><rect x="${x}" y="${y}" width="200" height="18" rx="6" fill="#3a4148"/>`; for (let k = 0; k < 4; k++) g += `<rect x="${x+14}" y="${y+30+k*16}" width="${40+r()*120}" height="6" rx="3" fill="${k===0&&i===2?'#7cc4ff':'#6b747c'}"/>`; }
+  } else {
+    let d = "M0 112"; for (let x = 0; x <= 400; x += 4){ const a = 40*Math.sin(x/9 + r()) * Math.exp(-((x-200)**2)/9000) + (r()-.5)*10; d += ` L${x} ${112 + a}`; }
+    g += `<path d="${d}" fill="none" stroke="#e9edf0" stroke-width="2"/><line x1="0" y1="112" x2="400" y2="112" stroke="#5c656d"/>`;
+    for (let i = 0; i < 8; i++){ const h = 20 + r()*50; g += `<rect x="${40+i*42}" y="${205-h}" width="18" height="${h}" fill="${i===5?'#ffb84d':'#5c656d'}"/>`; }
+  }
+  return `<svg viewBox="0 0 400 225" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="225" fill="#1b1f23"/>${g}</svg>`;
+}
+
+const meta = x => `<div class="meta"><span><i class="fa-regular fa-calendar"></i>${x.date}</span><span class="chip">${x.cat || x.group}</span>${x.tags.map(t => `<span class="hash">#${t.replace(/\s+/g,"")}</span>`).join("")}</div>`;
+const evid = list => { const l = list.filter(([,u]) => u); return l.length ? `<div class="ev">${l.map(([t,u]) => `<a href="${u}" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i>${t}</a>`).join("")}</div>` : ""; };
+const evSec = list => { const h = evid(list); return h ? `<section class="sec"><h3>Evidence</h3>${h}</section>` : ""; };
+const foot = `<div class="foot"><span>© Jad Eido 2026</span><span>Beirut, Lebanon · jadoeido@gmail.com · +961 71760073</span></div>`;
+
+function home(){
+  const items = ALL.map(x => ({...x, cat: x.cat || (x.ctx.startsWith("Course") ? "Coursework" : x.group)})).sort((a,b) => b.sort.localeCompare(a.sort));
+  return `<p class="lead">I'm <strong>Jad Eido</strong>, a final-year Computer and Communications Engineering student at the American University of Beirut with a concentration in cybersecurity (GPA 3.91/4.0, Minor in Mathematics). I have worked on both sides of security: breaking into Active Directory in a black-box pentest, and building detections in Microsoft Sentinel during my internship at Murex. This site collects my <a href="#fyp">final year project</a>, <a href="#experience">internships</a>, <a href="#projects">projects</a> and <a href="#highlights">highlights</a>, and reflects on <a href="#reflection">what they taught me</a> and where I'm heading.</p>`
+   + items.map(x => `<article class="post"><h2><a href="#${x.id}">${x.title}</a></h2><p>${x.summary}</p>${meta(x)}</article>`).join("") + foot;
+}
+
+function detail(x){
+  const isP = x.id.startsWith("p-");
+  const back = isP ? `<a class="back" href="#projects">← All projects</a>` : `<a class="back" href="#experience">← Experience</a>`;
+  return `${back}<div class="dh"><p class="pt">${isP ? x.ctx : x.cat}</p><h2>${x.title}</h2>${x.sub ? `<p style="margin:-6px 0 6px">${x.sub}</p>` : ""}</div>`
+   + `<div class="facts">${x.facts.map(([k,v]) => `<div><span>${k}</span>${v}</div>`).join("")}</div>`
+   + x.secs.map(([h,b]) => `<section class="sec"><h3>${h}</h3>${Array.isArray(b) ? `<ul>${b.map(li => `<li>${li}</li>`).join("")}</ul>` : `<p>${b}</p>`}</section>`).join("")
+   + `${evSec(x.ev)}` + meta(x) + foot;
+}
+
+function projects(){
+  const groups = ["Security","Software","Data"];
+  return `<div class="pagehead"><p class="pt">Projects</p><h2>Things I've built and broken</h2><p>Security work from my internship and courses, plus software and data projects. Each one links to a page with my role, what I learned and supporting evidence.</p></div>`
+   + groups.map(g => `<h3 class="group">${g}</h3><div class="grid">${PROJ.filter(p => p.group === g).map(p => `<article class="card"><a class="cover" href="#${p.id}" aria-label="${p.title}">${thumb(p.kind, p.id)}</a><h3><a href="#${p.id}">${p.title}</a></h3><div class="status ${p.status === "Ongoing" ? "ongoing" : ""}">${p.status} · ${p.ctx}</div><p>${p.summary}</p><a class="more" href="#${p.id}">Read more</a><div class="meta" style="margin-top:10px">${p.tags.map(t => `<span class="chip">${t}</span>`).join("")}</div></article>`).join("")}</div>`).join("") + foot;
+}
+
+function experience(){
+  return `<div class="pagehead"><p class="pt">Experience</p><h2>Internships, teaching &amp; research</h2><p>Two internships took me from IT operations into a security operations team. Teaching and research gave me the communication and investigation habits I rely on in both.</p></div>`
+   + EXP.map(x => `<article class="post"><h2><a href="#${x.id}">${x.title}</a></h2><p>${x.summary}</p>${meta(x)}<p style="margin:12px 0 0"><a class="more" href="#${x.id}">Read more</a></p></article>`).join("") + foot;
+}
+
+function highlights(){
+  return `<div class="pagehead"><p class="pt">Highlights</p><h2>Beyond the transcript</h2><p>Certifications, academic recognition, sport and community work.</p></div>`
+   + HL.map(h => `<div class="hl"><i class="${h.i}" aria-hidden="true"></i><div><h4>${h.t}</h4><div class="when">${h.w}</div><p>${h.p}</p></div></div>`).join("")
+   + foot;
+}
+
+function about(){
+  const sk = ["Microsoft Sentinel","Microsoft Defender","Microsoft Purview","KQL (Kusto)","Azure","Windows Server 2012/2022","Active Directory","Linux","Shell scripting","Python","C++","Java","SQL","HTML","LaTeX","Microsoft Office"];
+  return `<div class="pagehead"><p class="pt">About</p><h2>About me</h2></div>
+  <section class="sec"><p>I got into security before university, through an offensive cybersecurity course at Semicolon Academy. At AUB I chose Computer and Communications Engineering with a cybersecurity concentration, and added a Minor in Mathematics because I enjoy the rigour behind algorithms and cryptography.</p><p>Since then I've tried to see security from every angle: as a <b>teacher</b> explaining data structures and algorithms, as an <b>IT intern</b> keeping infrastructure running, as a <b>SOC intern</b> building detections in Microsoft Sentinel, and as an <b>attacker</b> in a black-box Active Directory assessment. Outside engineering I compete for AUB's varsity archery team.</p></section>
+  <div class="twocol">
+   <section class="sec"><h3>Education</h3><p><b>American University of Beirut</b><br>BE, Computer and Communications Engineering<br>Cybersecurity concentration · Minor in Mathematics<br>Aug 2023 – May 2027 (expected) · GPA 3.91/4.0<br>Dean's Honor List, Fall 2023-24 to Spring 2025-26</p></section>
+   <section class="sec"><h3>Certifications</h3><ul><li>ISC2 Certified in Cybersecurity (CC), 2025</li><li>Microsoft AZ-900, AI-900, SC-900, 2026</li><li>Offensive Cybersecurity, Semicolon Academy, 2024</li></ul></section>
+  </div>
+  <section class="sec"><h3>Technical skills</h3><div class="skills">${sk.map(s => `<span class="chip">${s}</span>`).join("")}</div></section>
+  <div class="twocol">
+   <section class="sec"><h3>Languages</h3><p>Arabic (native) · English (fluent)</p></section>
+   <section class="sec"><h3>Outside work</h3><p>Archery, weightlifting, reading, cinema, gaming and coding side projects.</p></section>
+  </div>
+  <section class="sec"><h3>Contact</h3><p><a href="mailto:jadoeido@gmail.com">jadoeido@gmail.com</a><br><a href="mailto:jme51@mail.aub.edu">jme51@mail.aub.edu</a><br><a href="tel:+96171760073">+961 71760073</a><br><a href="https://www.linkedin.com/in/jad-eido-68768a286/" target="_blank" rel="noopener">linkedin.com/in/jad-eido-68768a286</a><br>Beirut, Lebanon</p></section>
+  <section class="sec"><h3>Résumé</h3>${evid([["CV (PDF)","Jad_Eido_CV.pdf"]])}</section>` + foot;
+}
+
+function fyp(){
+  const box = (h,t) => `<section class="sec"><h3>${h}</h3><div class="todobox"><b>To write</b>${t}</div></section>`;
+  return `<div class="pagehead"><p class="pt">Final Year Project · Project 74</p><h2>Evidence-Ledger Responder</h2><p>Incident response with small local language models, where the AI has to show what it examined and back every claim with evidence, all while running fully offline.</p></div>
+  <div class="facts"><div><span>Team</span>Theodore Al Sammour, Jad Eido, Yann Miguel Rezk, Fadel Saleh</div><div><span>Advisor</span>Dr. Khaled Dassouki</div><div><span>Duration</span>Fall 2026 – Spring 2027</div><div><span>Course</span>EECE 501 Final Year Project</div></div>
+  <div class="skills"><span class="chip">Python</span><span class="chip">Ollama</span><span class="chip">OpenCode</span><span class="chip">Docker</span><span class="chip">SecRespond</span><span class="chip">Linux forensics</span></div>
+  <section class="sec"><h3>The problem</h3><p>Digital forensics and incident response (DFIR) is the work of establishing what an attacker did on a system and then cleaning it up. AI can speed this up, but cloud models such as ChatGPT or Claude require evidence to leave the organisation, which many companies cannot allow. Small models running offline on a laptop keep the data in house, but they struggle with long, multi-step investigations. They skip areas of the disk, state conclusions without evidence, and can be steered by text an attacker plants in files.</p></section>
+  <section class="sec"><h3>Our approach</h3><p>Rather than letting the model decide what to look at, we make ordinary code do the investigating.</p><ul>
+   <li><b>Collectors.</b> Python scripts read a read-only disk snapshot (cron jobs, systemd services, SSH keys, shell history, logs) and log every finding in an <b>evidence ledger</b> with its path, SHA-256 hash and status.</li>
+   <li><b>Model.</b> A model of 20B parameters or fewer reads the compact ledger and writes the reports.</li>
+   <li><b>Coverage gate.</b> The investigation cannot finish while a required area is still unchecked.</li>
+   <li><b>Proof checker.</b> Any claim that the ledger does not support is flagged.</li>
+   <li><b>Plan builder.</b> It produces remediation steps that each include a verification check, and it marks destructive commands.</li></ul>
+   <p>The design uses ISO/IEC 27037 and 27035-1 and NIST SP 800-61r3 and 800-86 as guidance.</p></section>
+  <section class="sec"><h3>Results so far (Fall 2026)</h3>
+   <div class="facts"><div><span>Attempts run</span>83 across 8 models</div><div><span>Best detection</span>63% (Qwen3.5 9B)</div><div><span>Best plan score</span>39%</div><div><span>Fully scored runs</span>30</div></div>
+   <p>Our baseline tests, run without the harness, showed that no small model averaged above the 70% "strong" level. Most runs wrote reports from the alerts alone without reading the disk, some produced fabricated or empty reports, and one remediation plan would have wiped every cron entry belonging to a user. Each failure we saw corresponds to one component of the Evidence-Ledger Responder, which we will build and evaluate in Spring 2027.</p></section>
+  <section class="sec"><h3>My contribution</h3><p>My teammates and I worked on the same areas together. In the fall I helped research and present the motivation, technical background and the gap in the literature, covering work on LLMs in forensics, incident-response benchmarks, investigation agents, evidence grounding and planted-text attacks. I also helped test several small local models during the baseline stage and worked on the harness that runs them. In Spring 2027 I will share ownership of the proof checker and plan builder, along with the baselines, evaluation scripts and planted-text tests.</p></section>
+  <section class="sec"><h3>Connection to my experience</h3><p>The project sits where my coursework and my internship overlap. In the DFIR course I learned why evidence must be preserved and traceable, which is what the ledger enforces. At Murex I worked in Microsoft Sentinel and Defender, where an alert is only useful if an analyst can see what it is based on and trust it. That is the same problem our proof checker tackles for AI-written findings. Because the tool is designed for a human analyst who reviews every result and for organisations that cannot send data to the cloud, privacy and trust shaped the design as much as accuracy did.</p></section>
+  <section class="sec"><h3>What I learned</h3><p>Output that looks complete is not necessarily correct. Two of our "complete" runs contained empty reports and still passed a simple completion check, so we learned to judge success by the evidence behind an answer and not by whether an answer was produced. We also learned to report negative results openly: our baseline showed that small models fail in specific ways, and that is what justifies each part of the design. The literature review taught me how to find a real gap in existing work and how to narrow a claim when earlier papers already cover part of it.</p></section>
+  <section class="sec"><h3>Other perspectives</h3><p>Our advisor introduced us to SecRespond, which reshaped the direction of the project. Splitting the baseline testing across four teammates showed how much results change with different setups, so we plan to rerun everything under one standard configuration. We also kept the analyst in mind: a human reviews every finding and nothing is remediated automatically, because the people who rely on the tool need to be able to trust it.</p></section>
+` + foot;
+}
+
+function reflection(){
+  return `<div class="pagehead"><p class="pt">Reflection</p><h2>What I've learned and where I'm heading</h2><p>Looking back across my courses, internships and projects, these are the threads that connect them.</p></div>
+  <section class="sec"><h3>One connected story</h3><p>Each experience showed me a different stage of the same problem. The <a href="#p-ad-pentest">Active Directory pentest</a> showed how attackers get in. My <a href="#x-murex">internship at Murex</a> showed how they are detected and stopped at scale. The <a href="#p-dfir">DFIR investigation</a> showed how to reconstruct what happened afterwards. The <a href="#p-arp">ARP spoofing study</a> showed how to measure defences fairly. Together they shaped how I think about security: as a cycle of attack, detection, response and improvement, not as a set of separate tools.</p></section>
+  <section class="sec"><h3>Strengths</h3><ul>
+   <li><b>Learning tools fast and applying them for real.</b> I picked up KQL during my internship and within weeks shipped <a href="#p-heimdallgate">HeimdallGate</a> to production.</li>
+   <li><b>Explaining technical ideas.</b> Three semesters as a TA taught me to find where someone's understanding breaks, which now shapes how I write tickets, reports and documentation.</li>
+   <li><b>Seeing both sides.</b> My offensive background makes my defensive work sharper, because I can picture the attack a detection is meant to catch.</li></ul></section>
+  <section class="sec"><h3>Challenges and how I handled them</h3><ul>
+   <li><b>Losing a key machine before a deadline.</b> In the ARP project the monitor VM's disk was wiped on the last day. Instead of rerunning everything, I rebuilt the demo from the remaining VMs and the recorded packet captures. Lesson: keep raw evidence and plan for failure.</li>
+   <li><b>Balancing strictness and noise.</b> My first versions of HeimdallGate were too eager. Tuning how the verdicts from PAN-DB, Cloudflare and VirusTotal combined taught me that a detection is only good if the people acting on it trust it.</li>
+   <li><b>Being honest about limits.</b> When one benign test could not be automated reliably, we dropped it and documented why, rather than reporting numbers we didn't trust.</li></ul></section>
+  <section class="sec"><h3>Applying skills to new situations</h3><ul>
+   <li>The KQL patterns I wrote for network data in HeimdallGate carried over to application data in the <a href="#p-dlp-siem">DLP-to-SIEM pipeline</a>.</li>
+   <li>Kerberoasting and ACL abuse from the pentest became things I knew how to look for in Sentinel logs.</li>
+   <li>The scraping and data-cleaning skills from my <a href="#x-research">research assistantship</a> became log-collection and enrichment scripts in my internships.</li>
+   <li>The infrastructure habits from <a href="#x-khatib-alami">Khatib &amp; Alami</a> (plan the change, have a rollback) shaped how I deployed automation at Murex.</li></ul></section>
+  <section class="sec"><h3>Other perspectives</h3><p>Working with others changed what I consider a good solution. Analysts wanted alerts they could act on quickly; firewall engineers wanted evidence in the ticket; employees whose sites were blocked needed decisions that were fair and reversible. In team projects, splitting ownership clearly with my partner made a tight deadline possible. Volunteering with the Red Cross reminded me that technology serves people and communities, and that responsibility comes with access to their data.</p></section>
+  <section class="sec"><h3>Where I'm heading</h3><p>I want to build a career in <b>detection engineering and incident response</b>: designing detections grounded in how real attacks work, and investigating incidents when they happen. Next steps: complete my final year project, deepen my DFIR skills, and pursue an intermediate security certification. Whether in industry or graduate study, I'll bring the same approach I've built here: understand the attacker, measure honestly, and design for the people who use the result.</p></section>` + foot;
+}
+
+const PAGES = {home, about, fyp, experience, projects, highlights, reflection};
+function route(){
+  const h = location.hash.slice(1) || "home";
+  let html, nav = h;
+  if (PAGES[h]) html = PAGES[h]();
+  else if (byId[h]){ html = detail(byId[h]); nav = h.startsWith("p-") ? "projects" : "experience"; }
+  else { html = home(); nav = "home"; }
+  view.innerHTML = html;
+  document.querySelectorAll("#nav a").forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + nav));
+  window.scrollTo(0, 0);
+}
+
+/* sidebar links */
+const soc = [];
+if (CONFIG.linkedin) soc.push(`<a href="${CONFIG.linkedin}" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>`);
+if (CONFIG.github) soc.push(`<a href="${CONFIG.github}" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>`);
+soc.push(`<a href="mailto:${CONFIG.email}" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>`);
+soc.push(`<a href="tel:${CONFIG.phone.replace(/\s/g,"")}" aria-label="Phone"><i class="fa-solid fa-phone"></i></a>`);
+$("#contact").innerHTML = `<a href="mailto:${CONFIG.email}">${CONFIG.email}</a><br><a href="mailto:${CONFIG.aub}">${CONFIG.aub}</a><br><a href="tel:${CONFIG.phone.replace(/\s/g,"")}">${CONFIG.phone}</a>`;
+$("#social").innerHTML = soc.join("");
+if (CONFIG.photo) $("#avatar").innerHTML = `<img src="${CONFIG.photo}" alt="Jad Eido">`;
+
+window.addEventListener("hashchange", route);
+route();
+}
+</script>
+</body>
+</html>
